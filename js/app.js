@@ -1,12 +1,10 @@
-```javascript
 document.addEventListener("DOMContentLoaded", () => {
 
     // ========================================
     // BTL WEBSITE - APP.JS
-    // Version 1.0.1
+    // Version 1.0.2
     // ========================================
 
-    // Spieler-Daten
     const players = [
         { name: "BTL Spieler", tier: "HT1" },
         { name: "Spieler 2", tier: "LT1" },
@@ -22,9 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (rankingList) {
         rankingList.innerHTML = players.map((player, index) => `
             <div class="ranking-row">
-                <span>${index + 1}</span>
-                <span>${player.name}</span>
-                <span>${player.tier}</span>
+                <span class="ranking-position">${index + 1}</span>
+
+                <div class="ranking-player">
+                    <span class="player-name">${player.name}</span>
+                    <span class="tier-badge">${player.tier}</span>
+                </div>
             </div>
         `).join("");
     }
@@ -37,21 +38,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (tierList) {
         const tiers = [
-            ["HT1", "High Tier 1"],
-            ["LT1", "Low Tier 1"],
-            ["HT2", "High Tier 2"],
-            ["LT2", "Low Tier 2"],
-            ["HT3", "High Tier 3"],
-            ["LT3", "Low Tier 3"],
-            ["HT4", "High Tier 4"],
-            ["LT4", "Low Tier 4"],
-            ["HT5", "High Tier 5"],
-            ["LT5", "Low Tier 5"]
+            "HT1", "LT1",
+            "HT2", "LT2",
+            "HT3", "LT3",
+            "HT4", "LT4",
+            "HT5", "LT5"
         ];
 
         tierList.innerHTML = tiers.map(tier => `
             <div class="tier-item">
-                <span>${tier[0]}</span> – ${tier[1]}
+                <span class="tier-badge">${tier}</span>
             </div>
         `).join("");
     }
@@ -83,17 +79,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             playerResults.innerHTML = results.map(player => `
                 <div class="player-result">
-                    <span>${player.name}</span>
-                    <span>${player.tier}</span>
+                    <span class="player-name">${player.name}</span>
+                    <span class="tier-badge">${player.tier}</span>
                 </div>
             `).join("");
         }
 
         playerSearch.addEventListener("input", searchPlayers);
 
-        // Ergebnisse beim Laden anzeigen
         searchPlayers();
     }
 
 });
-```
