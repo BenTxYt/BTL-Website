@@ -1,88 +1,66 @@
-```css
-/* BTL Website – Version 1.1 */
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTL – Bedrock Tier League</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-:root {
-    --bg: #080808;
-    --panel: #151515;
-    --red: #c00020;
-    --red-hover: #e00030;
-    --white: #ffffff;
-    --gray: #a0a0a0;
-}
+    <header>
+        <div class="logo">BTL<span>.</span></div>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#rankings">Rankings</a>
+            <a href="#tiers">Tiers</a>
+            <a href="#players">Spieler</a>
+            <a href="#discord">Discord</a>
+        </nav>
+    </header>
 
-html {
-    scroll-behavior: smooth;
-}
+    <main>
+        <section id="home" class="hero">
+            <h1>BEDROCK TIER LEAGUE</h1>
+            <p>Competitive Bedrock. Fair Rankings. Zero Cost.</p>
+            <a href="#rankings" class="button">Rankings ansehen</a>
+        </section>
 
-body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-}
+        <section id="rankings" class="section">
+            <h2>Rankings</h2>
+            <div id="rankingList">
+                <p>Rankings werden geladen...</p>
+            </div>
+        </section>
 
-/* NAVIGATION */
+        <section id="tiers" class="section">
+            <h2>Tier-System</h2>
+            <div id="tierList"></div>
+        </section>
 
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 8%;
-    background: rgba(8, 8, 8, 0.95);
-    border-bottom: 1px solid #252525;
-    backdrop-filter: blur(10px);
-}
+        <section id="players" class="section">
+            <h2>Spielersuche</h2>
+            <input type="text" id="playerSearch" placeholder="Minecraft-Spieler suchen...">
+            <div id="playerResults"></div>
+        </section>
 
-.logo {
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
+        <section id="discord" class="section">
+            <h2>BTL Community</h2>
+            <p>Teste deine Fähigkeiten und werde Teil der Liga.</p>
+            <a href="https://discord.gg/5c3rut3hc" target="_blank" rel="noopener noreferrer" class="button">Discord beitreten</a>
+        </section>
+    </main>
 
-.logo span {
-    color: var(--red);
-}
+    <footer>
+        BTL – Competitive Bedrock. Fair Rankings. Zero Cost.
+    </footer>
 
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    color: var(--gray);
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-nav a:hover {
-    color: var(--red);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    background:
-        radial-gradient(circle at center, rgba(192, 0, 32, 0.15), transparent 60%);
-}
-
-.hero h1 {
+    <script src="js/app.js"></script>
+</body>
+</html>
+```
     font-size: clamp(36px, 6vw, 75px);
     font-weight: 900;
     letter-spacing: 3px;
@@ -99,17 +77,19 @@ nav a:hover {
 
 .button {
     display: inline-block;
-    background: var(--red);
+    background: #40000f;
     color: white;
     padding: 14px 28px;
-    border-radius: 5px;
+    border: 1px solid #5b071b;
+    border-radius: 4px;
     text-decoration: none;
     font-weight: bold;
     transition: 0.2s;
 }
 
 .button:hover {
-    background: var(--red-hover);
+    background: #650018;
+    border-color: #850020;
     transform: translateY(-2px);
 }
 
@@ -117,110 +97,12 @@ nav a:hover {
 
 .section {
     padding: 90px 8%;
-    border-top: 1px solid #222;
+    border-top: 1px solid #1b080c;
+    background: #050505;
 }
 
 .section h2 {
     font-size: 35px;
     margin-bottom: 35px;
-    border-left: 5px solid var(--red);
-    padding-left: 15px;
-}
-
-/* RANKINGS */
-
-#rankingList,
-#tierList,
-#playerResults {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-#rankingList > *,
-#tierList > *,
-#playerResults > * {
-    background: var(--panel);
-    padding: 25px;
-    border: 1px solid #252525;
-    border-radius: 8px;
-    transition: 0.2s;
-}
-
-#rankingList > *:hover,
-#tierList > *:hover,
-#playerResults > *:hover {
-    border-color: var(--red);
-    transform: translateY(-3px);
-}
-
-/* PLAYER SEARCH */
-
-#playerSearch {
-    width: 100%;
-    max-width: 500px;
-    padding: 15px;
-    margin-bottom: 30px;
-    background: var(--panel);
-    border: 1px solid #333;
-    border-radius: 5px;
-    color: white;
-    font-size: 16px;
-}
-
-#playerSearch:focus {
-    outline: none;
-    border-color: var(--red);
-}
-
-/* DISCORD */
-
-#discord {
-    text-align: center;
-    background: linear-gradient(180deg, #080808, #120006);
-}
-
-#discord p {
-    color: var(--gray);
-    margin-bottom: 25px;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 30px;
-    text-align: center;
-    color: var(--gray);
-    background: #050505;
-    border-top: 1px solid #222;
-    font-size: 14px;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero h1 {
-        letter-spacing: 1px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    .section {
-        padding: 60px 20px;
-    }
-}
-```
+    border-left: 4px solid #500014;
+    padding-left: 15
