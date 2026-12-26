@@ -1,108 +1,517 @@
-```html
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BTL – Bedrock Tier League</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+/* =========================================================
+   BTL WEBSITE – VERSION 1.4
+   Bedrock Tier League
+   Design: Black / Dark Red / Esports
+   ========================================================= */
 
-    <header>
-        <div class="logo">BTL<span>.</span></div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#rankings">Rankings</a>
-            <a href="#tiers">Tiers</a>
-            <a href="#players">Spieler</a>
-            <a href="#discord">Discord</a>
-        </nav>
-    </header>
+/* =========================
+   GLOBAL VARIABLES
+   ========================= */
 
-    <main>
-        <section id="home" class="hero">
-            <h1>BEDROCK TIER LEAGUE</h1>
-            <p>Competitive Bedrock. Fair Rankings. Zero Cost.</p>
-            <a href="#rankings" class="button">Rankings ansehen</a>
-        </section>
+:root {
+    --black: #050505;
+    --dark: #090909;
+    --panel: #100608;
+    --panel-hover: #160609;
 
-        <section id="rankings" class="section">
-            <h2>Rankings</h2>
-            <div id="rankingList">
-                <p>Rankings werden geladen...</p>
-            </div>
-        </section>
+    --red: #650018;
+    --red-light: #850020;
+    --red-dark: #40000f;
 
-        <section id="tiers" class="section">
-            <h2>Tier-System</h2>
-            <div id="tierList"></div>
-        </section>
+    --border: #2b0a10;
 
-        <section id="players" class="section">
-            <h2>Spielersuche</h2>
-            <input type="text" id="playerSearch" placeholder="Minecraft-Spieler suchen...">
-            <div id="playerResults"></div>
-        </section>
+    --white: #ffffff;
+    --gray: #a1a1a1;
+    --gray-dark: #666666;
 
-        <section id="discord" class="section">
-            <h2>BTL Community</h2>
-            <p>Teste deine Fähigkeiten und werde Teil der Liga.</p>
-            <a href="https://discord.gg/5c3rut3hc" target="_blank" rel="noopener noreferrer" class="button">Discord beitreten</a>
-        </section>
-    </main>
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+}
 
-    <footer>
-        BTL – Competitive Bedrock. Fair Rankings. Zero Cost.
-    </footer>
 
-    <script src="js/app.js"></script>
-</body>
-</html>
-```
+/* =========================
+   RESET
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+header {
+    width: 100%;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    background: rgba(5, 5, 5, 0.96);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* LOGO */
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--red-light);
+}
+
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    color: #bdbdbd;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--red-light);
+}
+
+
+/* =========================
+   HERO SECTION
+   ========================= */
+
+.hero {
+    min-height: 650px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 100px 8%;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            rgba(90, 0, 25, 0.18),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #050505 0%,
+            #090909 50%,
+            #100307 100%
+        );
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* HERO DECORATION */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    right: 8%;
+
+    width: 2px;
+    height: 100%;
+
+    background: linear-gradient(
+        transparent,
+        rgba(133, 0, 32, 0.4),
+        transparent
+    );
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+
+    width: 350px;
+    height: 350px;
+
+    background: radial-gradient(
+        circle,
+        rgba(100, 0, 24, 0.12),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+
+/* HERO TEXT */
+
+.hero h1 {
     font-size: clamp(36px, 6vw, 75px);
     font-weight: 900;
     letter-spacing: 3px;
+
+    line-height: 1.1;
+
     margin-bottom: 20px;
+
+    color: var(--white);
+
+    max-width: 1000px;
 }
 
 .hero p {
     color: var(--gray);
+
     font-size: 20px;
+
     margin-bottom: 35px;
 }
 
-/* BUTTONS */
+
+/* =========================
+   BUTTONS
+   ========================= */
 
 .button {
     display: inline-block;
-    background: #40000f;
-    color: white;
+
+    background: var(--red-dark);
+    color: var(--white);
+
     padding: 14px 28px;
+
     border: 1px solid #5b071b;
     border-radius: 4px;
+
     text-decoration: none;
     font-weight: bold;
-    transition: 0.2s;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    box-shadow: 0 4px 15px rgba(70, 0, 20, 0.2);
 }
 
 .button:hover {
-    background: #650018;
-    border-color: #850020;
+    background: var(--red);
+    border-color: var(--red-light);
+
     transform: translateY(-2px);
+
+    box-shadow: 0 6px 20px rgba(100, 0, 24, 0.3);
 }
 
-/* SECTIONS */
+
+/* =========================
+   SECTIONS
+   ========================= */
 
 .section {
     padding: 90px 8%;
+
     border-top: 1px solid #1b080c;
-    background: #050505;
+
+    background: var(--dark);
+
+    min-height: 300px;
 }
 
 .section h2 {
     font-size: 35px;
+    font-weight: 800;
+
     margin-bottom: 35px;
-    border-left: 4px solid #500014;
-    padding-left: 15
+
+    border-left: 4px solid var(--red);
+    padding-left: 15px;
+
+    color: var(--white);
+}
+
+
+/* =========================
+   RANKINGS
+   ========================= */
+
+#rankingList {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+
+    gap: 20px;
+}
+
+#rankingList p {
+    color: var(--gray);
+}
+
+
+/* =========================
+   TIER SYSTEM
+   ========================= */
+
+#tierList {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+
+    gap: 15px;
+}
+
+
+/* =========================
+   PLAYER SEARCH
+   ========================= */
+
+#playerSearch {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 15px 18px;
+
+    background: #0c0c0c;
+    color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#playerSearch::placeholder {
+    color: var(--gray-dark);
+}
+
+#playerSearch:focus {
+    border-color: var(--red-light);
+
+    box-shadow: 0 0 15px rgba(100, 0, 24, 0.15);
+}
+
+#playerResults {
+    margin-top: 25px;
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+
+    gap: 20px;
+}
+
+
+/* =========================
+   DISCORD SECTION
+   ========================= */
+
+#discord {
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(70, 0, 20, 0.12),
+            transparent 60%
+        ),
+        #080808;
+}
+
+#discord p {
+    color: var(--gray);
+
+    font-size: 17px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    padding: 30px 8%;
+
+    background: #030303;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--gray-dark);
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   SELECTION
+   ========================= */
+
+::selection {
+    background: var(--red);
+    color: var(--white);
+}
+
+
+/* =========================
+   SCROLLBAR
+   ========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #35000d;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--red);
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .hero {
+        padding: 100px 5%;
+    }
+
+    .section {
+        padding: 75px 5%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    header {
+        height: auto;
+
+        padding: 20px 5%;
+
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 15px 20px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 500px;
+
+        padding: 80px 5%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        letter-spacing: 1px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+
+    footer {
+        padding: 25px 5%;
+    }
+
+}
