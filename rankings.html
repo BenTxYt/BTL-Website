@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>BTL – Rankings</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">BTL<span>.</span></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rankings.html" class="active">Rankings</a>
+            <a href="tiers.html">Tiers</a>
+            <a href="players.html">Spieler</a>
+
+            <a href="https://discord.gg/5c3rut3hc"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="discord-link"
+               aria-label="BTL Discord">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M19.54 5.34A18.7 18.7 0 0 0 15.01 4l-.22.45a17.2 17.2 0 0 0-5.58 0L8.99 4a18.7 18.7 0 0 0-4.53 1.34C1.59 9.56.82 13.68 1.2 17.74a18.8 18.8 0 0 0 5.56 2.82l1.2-1.96a12 12 0 0 1-1.89-.92l.46-.36a13.4 13.4 0 0 0 11.02 0l.46.36a12 12 0 0 1-1.89.92l1.2 1.96a18.8 18.8 0 0 0 5.56-2.82c.45-4.71-.77-8.79-3.34-12.4ZM8.95 14.6c-1.08 0-1.96-.99-1.96-2.2s.86-2.2 1.96-2.2 1.98.99 1.96 2.2-.86 2.2-1.96 2.2Zm6.1 0c-1.08 0-1.96-.99-1.96-2.2s.86-2.2 1.96-2.2 1.98.99 1.96 2.2-.86 2.2-1.96 2.2Z"/>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <span class="eyebrow">BEDROCK COMPETITIVE</span>
+
+            <h1>PLAYER <span>RANKINGS</span></h1>
+
+            <p>Die besten Bedrock-Spieler der BTL.</p>
+        </section>
+
+        <section class="section">
+
+            <div class="ranking-header">
+                <div>
+                    <h2>TOP 50</h2>
+                    <p>Die aktuell besten Spieler</p>
+                </div>
+
+                <div class="ranking-badge">
+                    <span class="status-dot"></span>
+                    BTL LEADERBOARD
+                </div>
+            </div>
+
+            <div class="ranking-box">
+
+                <div class="ranking-columns">
+                    <span>PLATZ</span>
+                    <span>SPIELER</span>
+                    <span>TIER</span>
+                </div>
+
+                <div id="rankingList">
+                    <p class="loading-text">Rankings werden geladen...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        BTL – Competitive Bedrock. Fair Rankings. Zero Cost.
+    </footer>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
